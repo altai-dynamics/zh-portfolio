@@ -1,0 +1,234 @@
+/* ════════════════════════════════════════════════════════════
+   Портфолио zh.altaidynamics.kz — композиции поверх дизайн-системы
+   Altai Dynamics (tokens.css, styles.css, site.css, motion.css).
+   Наследование: Architectural Mono, 0 px геометрия, Altai Field (§12).
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Локальные стеки заголовков ──────────────────────────
+   Playfair не содержит казахских Ә Ғ Қ Ң Ө Ү Һ, поэтому для kk
+   первым идёт Noto Serif; для ru — Playfair. */
+html[lang="ru"] { --font-serif: "Playfair Display", "Bodoni Moda", Georgia, serif; }
+html[lang="kk"] { --font-serif: "Noto Serif", "Playfair Display", Georgia, serif; }
+
+/* ── Имя: вторая строка уходит в бетонный серый ────────── */
+.hero-name-2 { display: block; color: var(--concrete); }
+
+/* ── Мобильное меню ────────────────────────────────────── */
+.site-menu-btn { display: none; }
+.mobile-nav {
+  position: fixed; left: 0; right: 0; top: 65px; z-index: 59;
+  margin: 0; padding: var(--sp-3) var(--sp-4) var(--sp-4);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: none; flex-direction: column;
+}
+.mobile-nav[hidden] { display: none; }
+.mobile-nav.is-open { display: flex; }
+/* styles.css принудительно скрывает .mobile-nav на ≥641 px; открытое
+   состояние портфолио должно это перебивать, иначе меню не работает
+   на планшетах 641–920 px. */
+@media (min-width: 641px) {
+  .mobile-nav.is-open { display: flex !important; }
+}
+.mobile-nav a {
+  color: var(--text); font-size: 15px; font-weight: 500;
+  padding: var(--sp-3) var(--sp-2);
+  border-bottom: 1px solid var(--border);
+  min-height: 44px; display: flex; align-items: center;
+}
+.mobile-nav a:last-child { border-bottom: 0; }
+.mobile-nav a:hover { color: var(--lime); }
+@media (max-width: 920px) {
+  .site-menu-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border: 1px solid var(--border-strong);
+    background: transparent; color: var(--text); cursor: pointer;
+    font-family: var(--font-mono); font-size: 13px; border-radius: 0;
+  }
+  .site-menu-btn:hover { border-color: var(--text); }
+}
+
+/* ── Работа: две записи, имя слева, тело справа ───────── */
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--sp-8) var(--sp-12);
+  padding: var(--sp-10) 0;
+  border-top: 1px solid var(--border);
+}
+.work:last-of-type { border-bottom: 1px solid var(--border); }
+.work-head { position: sticky; top: calc(64px + var(--sp-8)); align-self: start; }
+.work-name {
+  font-family: var(--font-serif); font-weight: 400;
+  font-size: clamp(1.9rem, 3.2vw, 2.9rem); line-height: 1.05;
+  letter-spacing: -0.015em; margin: 0 0 var(--sp-3);
+}
+.work-meta {
+  font-family: var(--font-mono); font-size: var(--fs-label);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted-2); margin: 0;
+}
+.work-desc {
+  color: var(--muted); font-size: 15.5px; line-height: 1.68;
+  margin: 0; max-width: 64ch;
+}
+.tags {
+  display: flex; flex-wrap: wrap; gap: var(--sp-2);
+  list-style: none; margin: var(--sp-6) 0 var(--sp-6); padding: 0;
+}
+.tags li {
+  font-family: var(--font-mono); font-size: 11px; line-height: 1;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); border: 1px solid var(--border);
+  padding: 7px 9px;
+}
+.work-link {
+  display: inline-block;
+  font-family: var(--font-mono); font-size: 11.5px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text); padding-bottom: 4px;
+  border-bottom: 1px solid var(--lime);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+.work-link::after { content: " ↗"; color: var(--lime); }
+
+/* Точка в вордмарке прижата к тексту, без зазора flex-gap */
+.site-wordmark { gap: 0; }
+.site-wordmark .dot { margin-left: 2px; }
+.work-link:hover { color: var(--lime); }
+
+/* ── Опыт: строки таблицы, а не карточки ──────────────── */
+.xp-row {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--sp-2) var(--sp-8);
+  padding: var(--sp-6) 0;
+  border-top: 1px solid var(--border);
+}
+.xp-row:last-child { border-bottom: 1px solid var(--border); }
+.xp-when { grid-column: 1; grid-row: 1 / span 2; }
+.xp-role { grid-column: 2; grid-row: 1; }
+.xp-org { grid-column: 2; grid-row: 2; }
+.xp-desc { grid-column: 3; grid-row: 1 / span 2; }
+.xp-when {
+  font-family: var(--font-mono); font-size: 11.5px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted-2); margin: 0;
+}
+.xp-role {
+  font-family: var(--font-sans); font-weight: 600;
+  font-size: 16.5px; line-height: 1.3; letter-spacing: -0.01em;
+  margin: 0 0 var(--sp-1);
+}
+.xp-org {
+  font-family: var(--font-mono); font-size: 11.5px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); margin: 0;
+}
+.xp-desc { color: var(--muted); font-size: 14.5px; line-height: 1.62; margin: 0; max-width: 60ch; }
+
+/* ── Стек: сетка с линиями, без карточек ──────────────── */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+}
+.stack-cell {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-4) var(--sp-4) var(--sp-4);
+  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+.stack-cell:nth-child(4n + 1) { border-left: 0; padding-left: 0; }
+.stack-name { font-size: 15px; font-weight: 500; letter-spacing: -0.005em; }
+.stack-years {
+  font-family: var(--font-mono); font-size: 10.5px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted-2); white-space: nowrap;
+}
+
+/* ── Контакт: крупная редакционная ссылка ─────────────── */
+.contact { padding-bottom: var(--sp-12); }
+.contact-title { font-family: var(--font-serif); font-weight: 400; }
+.contact-lead { color: var(--muted); font-size: var(--fs-body); max-width: 52ch; margin: 0; }
+.contact-email {
+  display: inline-block;
+  font-family: var(--font-serif); font-weight: 400;
+  font-size: clamp(1.45rem, 4.2vw, 3.2rem); line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: var(--sp-3);
+  margin: var(--sp-8) 0 var(--sp-10);
+  transition: color var(--dur-fast) var(--ease-standard),
+              border-color var(--dur-fast) var(--ease-standard);
+  overflow-wrap: anywhere;
+}
+.contact-email:hover { color: var(--lime); border-color: var(--lime); }
+.contact-links { display: flex; flex-wrap: wrap; gap: var(--sp-8); }
+.contact-links a {
+  font-family: var(--font-mono); font-size: 11.5px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+  transition: color var(--dur-fast) var(--ease-standard),
+              border-color var(--dur-fast) var(--ease-standard);
+}
+.contact-links a:hover { color: var(--text); border-color: var(--lime); }
+
+/* ── Подвал ───────────────────────────────────────────── */
+.footer-name {
+  font-family: var(--font-serif); font-size: 20px;
+  margin: 0 0 var(--sp-2);
+}
+.footer-name .dot { color: var(--lime); }
+.footer-text { color: var(--muted); font-size: 13.5px; margin: 0; max-width: 30ch; }
+.footer-note {
+  color: var(--muted-2); font-size: 11.5px; line-height: 1.6;
+  margin: var(--sp-4) 0 0; max-width: 34ch;
+}
+.footer-mono { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; color: var(--muted-2); }
+
+/* ── Адаптив ──────────────────────────────────────────── */
+@media (max-width: 920px) {
+  .work { grid-template-columns: 1fr; gap: var(--sp-5); padding: var(--sp-8) 0; }
+  .work-head { position: static; }
+  .xp-row { grid-template-columns: 1fr; gap: var(--sp-2); padding: var(--sp-5) 0; }
+  .xp-when, .xp-role, .xp-org, .xp-desc { grid-column: 1; grid-row: auto; }
+  .xp-when { order: -1; }
+  .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stack-cell:nth-child(4n + 1) { border-left: 1px solid var(--border); padding-left: var(--sp-4); }
+  .stack-cell:nth-child(2n + 1) { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 640px) {
+  .nav-email { display: none; }
+  /* На узком экране поле уходит в фон: контент важнее графики (§12.5) */
+  .field-band img { opacity: 0.3; }
+  .hero::after {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--bg) 86%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 66%, transparent) 52%,
+      transparent 100%
+    );
+  }
+  .field-caption { display: none; }
+  .stack-grid { grid-template-columns: 1fr; }
+  .stack-cell, .stack-cell:nth-child(2n + 1) { border-left: 0; padding-left: 0; }
+  .contact { padding-bottom: var(--sp-16); }
+  .contact-links { gap: var(--sp-5); }
+  .tags { margin: var(--sp-5) 0; }
+}
+
+/* 320–420 px: вордмарк ужимается, чтобы шапка не давала горизонтальный скролл */
+@media (max-width: 420px) {
+  .site-header-inner { gap: 8px; height: 60px; }
+  .site-wordmark {
+    font-size: 11px; letter-spacing: 0.06em;
+    min-width: 0; overflow: hidden; text-overflow: ellipsis;
+  }
+  .site-header-actions { gap: 6px; }
+  .lang-btn { padding: 0 8px; }
+  .mobile-nav { top: 61px; }
+}

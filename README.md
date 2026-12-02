@@ -1,1 +1,1 @@
-# zh-portfolio
+zh.altaidynamics.kz — личная страница Zhakhangir Uskembayev
