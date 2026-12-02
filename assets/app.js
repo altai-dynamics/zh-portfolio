@@ -89,6 +89,8 @@
 
     function apply(code) {
       var dict = dicts[code] || dicts.en;
+      d.body.classList.add('lang-swap');
+      setTimeout(function () { d.body.classList.remove('lang-swap'); }, 160);
       d.querySelectorAll('[data-i18n]').forEach(function (el) {
         var value = dict.strings[el.getAttribute('data-i18n')];
         if (value) el.textContent = value;
@@ -162,8 +164,107 @@
     });
   }
 
+  /* ── Каскад: --i для соседей внутри секции ───────────── */
+  function initStagger() {
+    d.querySelectorAll('section').forEach(function (section) {
+      var items = section.querySelectorAll('[data-reveal]');
+      for (var i = 0; i < items.length; i++) {
+        items[i].style.setProperty('--i', String(Math.min(i, 5)));
+      }
+    });
+  }
+
+  /* ── Шапка: состояние после прокрутки ────────────────── */
+  function initHeaderState() {
+    var update = function () {
+      d.body.classList.toggle('is-scrolled', window.scrollY > 12);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+
+  /* ── Активный раздел в навигации ─────────────────────── */
+  function initActiveNav() {
+    var links = Array.prototype.slice.call(d.querySelectorAll('.site-nav a[href^="#"]'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    var sections = [];
+    links.forEach(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      var sec = d.getElementById(id);
+      if (sec) { map[id] = a; sections.push(sec); }
+    });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (a) { a.removeAttribute('aria-current'); });
+        var active = map[entry.target.id];
+        if (active) active.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+    sections.forEach(function (sec) { io.observe(sec); });
+  }
+
+  /* ── Altai Field: параллакс по курсору ───────────────────
+     Только тонкий указатель, широкий экран и разрешённое движение.
+     Трансформация живёт в одном rAF, работа останавливается, когда
+     герой вне вида или вкладка скрыта. */
+  function initParallax() {
+    var img = d.querySelector('.field-band img');
+    var hero = d.querySelector('.hero');
+    if (!img || !hero) return;
+    if (reduceMotion.matches) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (!window.matchMedia('(min-width: 921px)').matches) return;
+
+    var targetX = 0, targetY = 0, curX = 0, curY = 0;
+    var raf = null, visible = true;
+
+    function render() {
+      raf = null;
+      if (!visible) return;
+      curX += (targetX - curX) * 0.08;
+      curY += (targetY - curY) * 0.08;
+      img.style.transform = 'translate3d(' + curX.toFixed(2) + 'px,' + curY.toFixed(2) + 'px,0) scale(1.04)';
+      if (Math.abs(targetX - curX) > 0.2 || Math.abs(targetY - curY) > 0.2) schedule();
+    }
+
+    function schedule() {
+      if (raf === null) raf = requestAnimationFrame(render);
+    }
+
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      targetX = ((e.clientX - r.left) / r.width - 0.5) * -24;
+      targetY = ((e.clientY - r.top) / r.height - 0.5) * -16;
+      schedule();
+    }, { passive: true });
+
+    hero.addEventListener('pointerleave', function () {
+      targetX = 0; targetY = 0; schedule();
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible) schedule();
+      }, { threshold: 0 }).observe(hero);
+    }
+
+    d.addEventListener('visibilitychange', function () {
+      if (d.hidden && raf !== null) { cancelAnimationFrame(raf); raf = null; }
+      else if (!d.hidden) schedule();
+    });
+  }
+
   function boot() {
     initReveal();
+    initStagger();
+    initHeaderState();
+    initActiveNav();
+    initParallax();
     initMenu();
     initLang();
   }

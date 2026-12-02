@@ -232,3 +232,88 @@ html[lang="kk"] { --font-serif: "Noto Serif", "Playfair Display", Georgia, serif
   .lang-btn { padding: 0 8px; }
   .mobile-nav { top: 61px; }
 }
+
+/* ════════════════════════════════════════════════════════════
+   AD Motion Engine для портфолио (MASTER_DESIGN_SPEC §13)
+   Только transform и opacity. Длительности — из tokens.css, поэтому
+   при prefers-reduced-motion они схлопываются до 1 мс.
+   ════════════════════════════════════════════════════════════ */
+
+/* Каскад появления: --i выставляет app.js для соседей внутри секции */
+.js-anim [data-reveal] {
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* Шапка: тонкая линия усиливается после прокрутки */
+.site-header { transition: background var(--dur-base) var(--ease-standard), border-color var(--dur-base) var(--ease-standard); }
+body.is-scrolled .site-header {
+  background: var(--bg);
+  border-bottom-color: var(--border-strong);
+}
+
+/* Навигация: подчёркивание выезжает слева, активная секция отмечена */
+.site-nav a { position: relative; }
+.site-nav a::after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 4px;
+  height: 1px; background: var(--lime);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform var(--dur-base) var(--ease-standard);
+}
+.site-nav a:hover::after,
+.site-nav a[aria-current="true"]::after { transform: scaleX(1); }
+.site-nav a[aria-current="page"] { box-shadow: none; }
+.site-nav a[aria-current="true"] { color: var(--text); }
+
+/* Кнопки: отклик на нажатие */
+.site-btn { transition: background var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), transform var(--dur-instant) var(--ease-standard); }
+.site-btn:active { transform: translateY(1px); }
+
+/* Работа: имя сдвигается, описание перестаёт быть серым */
+.work-name { transition: transform var(--dur-base) var(--ease-standard); }
+.work-desc, .work-meta { transition: color var(--dur-base) var(--ease-standard); }
+.tags li { transition: border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+@media (hover: hover) {
+  .work:hover .work-name { transform: translateX(6px); }
+  .work:hover .work-desc { color: var(--text); }
+  .work:hover .tags li { border-color: var(--border-strong); color: var(--text); }
+  .work-link:hover { letter-spacing: 0.12em; }
+}
+.work-link { transition: color var(--dur-fast) var(--ease-standard), letter-spacing var(--dur-base) var(--ease-standard); }
+
+/* Опыт: строка подсвечивается, роль отходит вправо */
+.xp-row { transition: background var(--dur-fast) var(--ease-standard); }
+.xp-role, .xp-when { transition: transform var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard); }
+@media (hover: hover) {
+  .xp-row:hover { background: var(--surface-1); }
+  .xp-row:hover .xp-role { transform: translateX(4px); }
+  .xp-row:hover .xp-when { color: var(--text); }
+}
+
+/* Стек: ячейка набирает поверхность, имя становится лаймовым */
+.stack-cell { transition: background var(--dur-fast) var(--ease-standard); }
+.stack-name { transition: color var(--dur-fast) var(--ease-standard); }
+@media (hover: hover) {
+  .stack-cell:hover { background: var(--surface-1); }
+  .stack-cell:hover .stack-name { color: var(--lime); }
+}
+
+/* Контакт: лаймовая линия рисуется поверх серой */
+.contact-email { position: relative; }
+.contact-email::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px;
+  height: 1px; background: var(--lime);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform var(--dur-page) var(--ease-standard);
+}
+.contact-email:hover::after { transform: scaleX(1); }
+.contact-links a { transition: color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard); }
+
+/* Altai Field: параллакс по курсору, значения пишет app.js */
+.field-band img { transform: translate3d(0, 0, 0) scale(1.04); }
+.field-band { contain: paint; }
+
+/* Смена языка: короткое затухание текста, чтобы подмена не мигала */
+body.lang-swap :where([data-i18n], .xp-when, .contact-email) {
+  opacity: 0.45;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
