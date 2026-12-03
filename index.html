@@ -11,27 +11,62 @@
 <meta property="og:description" content="Fullstack developer. Founder of Altai Dynamics. AD Pulse tracks materials for manufacturing plants through WhatsApp.">
 <meta property="og:url" content="https://zh.altaidynamics.kz/">
 <meta property="og:locale" content="en">
+<meta property="og:locale:alternate" content="ru">
+<meta property="og:locale:alternate" content="kk">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:site_name" content="Zhakhangir Uskembayev">
+<meta property="og:image" content="https://zh.altaidynamics.kz/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zhakhangir Uskembayev, fullstack developer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zhakhangir Uskembayev — Fullstack Developer">
+<meta name="twitter:description" content="Fullstack developer. Founder of Altai Dynamics. AD Pulse tracks materials for manufacturing plants through WhatsApp.">
+<meta name="twitter:image" content="https://zh.altaidynamics.kz/og-image.png">
 <meta name="theme-color" content="#111111">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bodoni-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/tokens.css?v=20261205">
-<link rel="stylesheet" href="assets/fonts.css?v=20261205">
-<link rel="stylesheet" href="assets/styles.css?v=20261205">
-<link rel="stylesheet" href="assets/site.css?v=20261205">
-<link rel="stylesheet" href="assets/motion.css?v=20261205">
-<link rel="stylesheet" href="assets/portfolio.css?v=20261205">
+<link rel="stylesheet" href="assets/tokens.css?v=20261206">
+<link rel="stylesheet" href="assets/fonts.css?v=20261206">
+<link rel="stylesheet" href="assets/styles.css?v=20261206">
+<link rel="stylesheet" href="assets/site.css?v=20261206">
+<link rel="stylesheet" href="assets/motion.css?v=20261206">
+<link rel="stylesheet" href="assets/portfolio.css?v=20261206">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Zhakhangir Uskembayev",
-  "url": "https://zh.altaidynamics.kz/",
-  "jobTitle": "Fullstack developer",
-  "email": "ceo@altaidynamics.kz",
-  "worksFor": { "@type": "Organization", "name": "Altai Dynamics", "url": "https://altaidynamics.kz" },
-  "sameAs": ["https://www.linkedin.com/in/zhakhangir-uskembayev-225029394/"],
-  "knowsAbout": ["TypeScript", "Next.js", "Node.js", "PostgreSQL", "Supabase"]
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://zh.altaidynamics.kz/#website",
+      "url": "https://zh.altaidynamics.kz/",
+      "name": "Zhakhangir Uskembayev",
+      "inLanguage": ["en", "ru", "kk", "zh-Hans"]
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://zh.altaidynamics.kz/#page",
+      "url": "https://zh.altaidynamics.kz/",
+      "name": "Zhakhangir Uskembayev — Fullstack Developer",
+      "isPartOf": { "@id": "https://zh.altaidynamics.kz/#website" },
+      "mainEntity": {
+        "@type": "Person",
+        "name": "Zhakhangir Uskembayev",
+        "jobTitle": "Fullstack developer",
+        "email": "ceo@altaidynamics.kz",
+        "url": "https://zh.altaidynamics.kz/",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Altai Dynamics",
+          "url": "https://altaidynamics.kz"
+        },
+        "sameAs": ["https://www.linkedin.com/in/zhakhangir-uskembayev-225029394/"],
+        "knowsLanguage": ["ru", "kk", "zh", "en"],
+        "knowsAbout": ["TypeScript", "Next.js", "Node.js", "PostgreSQL", "Supabase", "WhatsApp API"]
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -85,7 +120,7 @@
     <p class="hero-note" data-reveal data-i18n="hero.note">Open to fullstack roles and contract work. Russian, Kazakh, Chinese, English.</p>
 
     <div class="field-band" data-altai-field>
-      <img src="assets/field/altai-field-core.svg?v=20261205" draggable="false" width="1000" height="620" alt="" aria-hidden="true" fetchpriority="high">
+      <img src="assets/field/altai-field-core.svg?v=20261206" draggable="false" width="1000" height="620" alt="" aria-hidden="true" fetchpriority="high">
       <p class="field-caption" data-i18n="field.caption">Belukha massif, Altai Mountains · SRTM</p>
     </div>
   </section>
@@ -102,7 +137,13 @@
         <p class="work-meta" data-i18n="work.1.meta">Material tracking · B2B SaaS · live</p>
       </div>
       <div class="work-body">
-        <p class="work-desc" data-i18n="work.1.desc">Storekeepers write “brought 5 tons of rebar” in WhatsApp; the balance, movement and production plan update themselves. Photos of invoices and voice messages are parsed the same way. Modules: receipts, a material catalogue with GOST norms, stock movement, production plans, reports with an Excel export, and roles with an audit log.</p>
+        <p class="work-desc" data-i18n="work.1.desc">Storekeepers write “brought 5 tons of rebar” in WhatsApp; the balance, movement and production plan update themselves. Photos of invoices and voice messages are parsed the same way.</p>
+        <ul class="work-list">
+          <li data-i18n="work.1.m1">Receipts, issues, write-offs with a reason</li>
+          <li data-i18n="work.1.m2">Material catalogue with GOST norms, unit conversion</li>
+          <li data-i18n="work.1.m3">Production plans: plan against fact, overspend</li>
+          <li data-i18n="work.1.m4">Reports with Excel export, roles, change log</li>
+        </ul>
         <ul class="tags">
           <li>Next.js</li><li>Node.js</li><li>PostgreSQL</li><li>Supabase</li><li>OpenAI</li><li>WhatsApp API</li><li>Vercel</li>
         </ul>
@@ -207,19 +248,19 @@
         <p class="footer-text" data-i18n="footer.text">Fullstack developer. Founder of Altai Dynamics.</p>
       </div>
       <div class="footer-col">
-        <h4 data-i18n="footer.sections">Sections</h4>
+        <h3 data-i18n="footer.sections">Sections</h3>
         <a href="#work" data-i18n="nav.work">Work</a>
         <a href="#experience" data-i18n="nav.experience">Experience</a>
         <a href="#stack" data-i18n="nav.stack">Stack</a>
       </div>
       <div class="footer-col">
-        <h4 data-i18n="footer.elsewhere">Elsewhere</h4>
+        <h3 data-i18n="footer.elsewhere">Elsewhere</h3>
         <a href="https://www.linkedin.com/in/zhakhangir-uskembayev-225029394/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://pulse.altaidynamics.kz" target="_blank" rel="noopener">AD Pulse</a>
         <a href="https://altaidynamics.kz" target="_blank" rel="noopener">Altai Dynamics</a>
       </div>
       <div class="footer-col">
-        <h4 data-i18n="footer.reach">Reach</h4>
+        <h3 data-i18n="footer.reach">Reach</h3>
         <a href="mailto:ceo@altaidynamics.kz">ceo@altaidynamics.kz</a>
         <p class="footer-note" data-i18n="footer.system">Design system: Altai Dynamics, Architectural Mono. Relief: USGS SRTM via Mapzen.</p>
       </div>
@@ -231,7 +272,7 @@
   </div>
 </footer>
 
-<script src="assets/i18n.js?v=20261205" defer></script>
-<script src="assets/app.js?v=20261205" defer></script>
+<script src="assets/i18n.js?v=20261206" defer></script>
+<script src="assets/app.js?v=20261206" defer></script>
 </body>
 </html>

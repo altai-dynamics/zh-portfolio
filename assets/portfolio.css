@@ -354,4 +354,31 @@ html {
 .field-band img { pointer-events: none; }
 .field-caption { -webkit-user-select: none; user-select: none; }
 
-img { -webkit-user-drag: none; user-drag: none; }
+img { -webkit-user-drag: none; }
+
+/* Перечень модулей продукта: короткие пункты вместо длинного абзаца */
+.work-list {
+  list-style: none; margin: var(--sp-6) 0 0; padding: var(--sp-4) 0 0;
+  border-top: 1px solid var(--border);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2) var(--sp-8);
+}
+.work-list li {
+  position: relative; padding-left: 16px;
+  color: var(--muted); font-size: 14.5px; line-height: 1.55;
+}
+.work-list li::before {
+  content: ""; position: absolute; left: 0; top: 0.68em;
+  width: 7px; height: 1px; background: var(--lime);
+}
+@media (max-width: 640px) {
+  .work-list { grid-template-columns: 1fr; }
+}
+
+/* Заголовки колонок подвала: h3 вместо h4, чтобы не рвать иерархию
+   (после h2 идёт h3, иначе валидатор HTML5 ругается на пропуск уровня) */
+.site-footer .footer-col h3 {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); margin: 0 0 var(--sp-4);
+}
