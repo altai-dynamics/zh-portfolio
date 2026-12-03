@@ -317,3 +317,26 @@ body.lang-swap :where([data-i18n], .xp-when, .contact-email) {
   opacity: 0.45;
   transition: opacity var(--dur-fast) var(--ease-standard);
 }
+
+/* ════════════════════════════════════════════════════════════
+   Выделение текста: интерфейс ведёт себя как приложение.
+   Навигация, метки, теги и заголовки не выделяются; текст, который
+   человек может захотеть скопировать (описания, адрес, ссылки
+   подвала), выделяется как обычно.
+   ════════════════════════════════════════════════════════════ */
+html {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.hero-lead,
+.work-desc,
+.xp-desc,
+.contact-lead,
+.footer-text,
+.footer-note,
+.contact-email,
+.footer-col a,
+.contact-links a {
+  -webkit-user-select: text;
+  user-select: text;
+}
