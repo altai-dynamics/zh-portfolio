@@ -340,3 +340,18 @@ html {
   -webkit-user-select: text;
   user-select: text;
 }
+
+/* Фон-графика Altai Field: не тянется, не выделяется, не показывает
+   синюю подсветку при промахе мышью рядом с текстом. Слушатель
+   параллакса висит на .hero, поэтому pointer-events: none его не ломает. */
+.field-band,
+.field-band img {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+.field-band img { pointer-events: none; }
+.field-caption { -webkit-user-select: none; user-select: none; }
+
+img { -webkit-user-drag: none; user-drag: none; }
